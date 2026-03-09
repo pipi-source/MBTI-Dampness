@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Lexend:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Noto Sans TC", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Lexend", "Cormorant Garamond", serif;
+  --font-serif: "Playfair Display", serif;
+  --font-jakarta: "Plus Jakarta Sans", sans-serif;
+
+  --color-primary: #8E94F2;
+  --color-accent: #BBADFF;
+  --color-soft-blue: #DDF0FF;
+  --color-soft-purple: #E2D9FF;
+  --color-bg-dark: #0a0a0c;
+}
+
+@layer base {
+  body {
+    @apply font-sans text-slate-800 antialiased;
+    background: linear-gradient(135deg, #f0f4ff 0%, #e6e9ff 25%, #f3e8ff 50%, #e0f2fe 75%, #f0f4ff 100%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/40 backdrop-blur-xl border border-white/60 shadow-lg;
+  }
+
+  .iridescent-border {
+    @apply relative;
+  }
+
+  .iridescent-border::before {
+    content: "";
+    @apply absolute -inset-[1px] rounded-[inherit] pointer-events-none opacity-60;
+    padding: 1px;
+    background: linear-gradient(45deg, #e0c3fc, #8ec5fc, #fbc2eb, #a6c1ee);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  .pearlescent-button {
+    @apply bg-gradient-to-br from-white via-[#f0f4ff] to-[#e6e9ff] border border-white/80 shadow-md transition-all active:scale-95;
+  }
+
+  .liquid-progress {
+    @apply bg-gradient-to-r from-[#8ec5fc] via-[#e0c3fc] to-[#fbc2eb] shadow-[0_0_15px_rgba(142,197,252,0.5)];
+  }
+}
+
+.water-glow-circle {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(187, 173, 255, 0.3) 40%, rgba(142, 148, 242, 0) 70%);
+  filter: blur(20px);
+  z-index: -1;
+  border-radius: 50%;
+  animation: pulse-slow 8s infinite alternate;
+}
+
+@keyframes pulse-slow {
+  0% { transform: scale(1) translate(0, 0); opacity: 0.5; }
+  100% { transform: scale(1.1) translate(10px, -10px); opacity: 0.8; }
+}
